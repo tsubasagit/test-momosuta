@@ -3,91 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Claude Code - AIペアプログラミングの新時代</title>
+  <title>第2回 せとうちAI勉強会 ＠ももスタ — Claude Code Skill を使おう</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ===== Reset & Base ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background: #0a0a0f;
-      color: #e0e0e8;
+      font-family: 'Noto Sans JP', 'M PLUS Rounded 1c', sans-serif;
+      background: #0d0d18;
+      color: #e8e8f0;
       overflow-x: hidden;
-      line-height: 1.8;
+      line-height: 2;
     }
     a { text-decoration: none; color: inherit; }
 
     /* ===== Scrollbar ===== */
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0a0a0f; }
-    ::-webkit-scrollbar-thumb { background: #d4a574; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: #0d0d18; }
+    ::-webkit-scrollbar-thumb { background: #e8937a; border-radius: 4px; }
 
-    /* ===== Floating Particles ===== */
+    /* ===== Floating Particles (Peach Blossoms) ===== */
     .particles {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
     }
     .particle {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212,165,116,0.3), transparent 70%);
-      animation: floatParticle linear infinite;
+      position: absolute; font-size: 1rem; opacity: 0;
+      animation: floatPetal linear infinite;
     }
-    @keyframes floatParticle {
-      0% { transform: translateY(100vh) scale(0); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    @keyframes floatPetal {
+      0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
 
     /* ===== Navigation ===== */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(10, 10, 15, 0.85);
+      background: rgba(13, 13, 24, 0.85);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+      border-bottom: 1px solid rgba(232, 147, 122, 0.15);
       padding: 0 2rem;
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px;
-      transition: all 0.3s ease;
+      height: 64px; transition: all 0.3s ease;
     }
-    nav.scrolled { background: rgba(10, 10, 15, 0.95); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+    nav.scrolled { background: rgba(13, 13, 24, 0.95); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
     .nav-logo {
-      font-size: 1.3rem; font-weight: 700;
-      background: linear-gradient(135deg, #d4a574, #f0c89a);
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.1rem; font-weight: 800;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-logo .peach { font-size: 1.3rem; }
+    .nav-logo-text {
+      background: linear-gradient(135deg, #e8937a, #f5b8a8);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
     .nav-links a {
-      font-size: 0.9rem; font-weight: 500; opacity: 0.7;
-      transition: opacity 0.3s, color 0.3s;
-      position: relative;
+      font-size: 0.82rem; font-weight: 500; opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s; position: relative;
     }
-    .nav-links a:hover { opacity: 1; color: #d4a574; }
+    .nav-links a:hover { opacity: 1; color: #e8937a; }
     .nav-links a::after {
       content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
-      background: #d4a574; transition: width 0.3s;
+      background: #e8937a; transition: width 0.3s;
     }
     .nav-links a:hover::after { width: 100%; }
 
     /* ===== Section Common ===== */
     section { position: relative; z-index: 1; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
     .section-badge {
-      display: inline-block; padding: 0.4rem 1.2rem;
-      border: 1px solid rgba(212,165,116,0.3);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid rgba(232, 147, 122, 0.3);
       border-radius: 50px; font-size: 0.8rem; font-weight: 500;
-      color: #d4a574; margin-bottom: 1.5rem;
-      background: rgba(212,165,116,0.05);
+      color: #e8937a; margin-bottom: 1.5rem;
+      background: rgba(232, 147, 122, 0.05);
     }
     .section-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 900; line-height: 1.3; margin-bottom: 1.5rem;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.4; margin-bottom: 1.5rem;
     }
     .gradient-text {
-      background: linear-gradient(135deg, #d4a574, #f0c89a, #d4a574);
+      background: linear-gradient(135deg, #e8937a, #f5c7a0, #e8937a);
       background-size: 200% 200%;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: shimmer 3s ease infinite;
@@ -96,6 +99,7 @@
       0%, 100% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
     }
+    .sub-text { opacity: 0.6; max-width: 680px; margin: 0 auto; font-size: 0.95rem; line-height: 2; }
 
     /* ===== Scroll Animation ===== */
     .fade-up {
@@ -119,137 +123,6 @@
     }
     .scale-in.visible { opacity: 1; transform: scale(1); }
 
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      text-align: center; position: relative; overflow: hidden;
-      padding: 6rem 2rem 4rem;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212,165,116,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(100,140,200,0.05) 0%, transparent 50%),
-        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(180,120,200,0.04) 0%, transparent 50%);
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(212,165,116,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212,165,116,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      animation: gridMove 20s linear infinite;
-    }
-    @keyframes gridMove {
-      0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
-      100% { transform: perspective(500px) rotateX(60deg) translateY(60px); }
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 900px; }
-    .hero-eyecatch {
-      font-size: 0.95rem; font-weight: 500; color: #d4a574;
-      letter-spacing: 0.2em; margin-bottom: 2rem;
-      display: flex; align-items: center; justify-content: center; gap: 0.8rem;
-      animation: fadeInDown 1s 0.2s both;
-    }
-    .hero-eyecatch .line {
-      width: 40px; height: 1px; background: #d4a574; opacity: 0.5;
-    }
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 900; line-height: 1.2; margin-bottom: 1.5rem;
-      animation: fadeInUp 1s 0.4s both;
-    }
-    .hero h1 .line1 { display: block; color: #fff; }
-    .hero h1 .line2 {
-      display: block;
-      background: linear-gradient(135deg, #d4a574, #f0c89a, #e8b88a);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-sub {
-      font-size: 1.15rem; line-height: 2; opacity: 0.7;
-      margin-bottom: 3rem;
-      animation: fadeInUp 1s 0.6s both;
-    }
-    .hero-cta {
-      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-      animation: fadeInUp 1s 0.8s both;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.9rem 2rem; border-radius: 12px; font-size: 1rem;
-      font-weight: 600; cursor: pointer; border: none;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #d4a574, #c4956a);
-      color: #0a0a0f;
-      box-shadow: 0 4px 20px rgba(212,165,116,0.3);
-    }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(212,165,116,0.5);
-    }
-    .btn-secondary {
-      background: rgba(255,255,255,0.05);
-      color: #e0e0e8;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.1);
-      border-color: rgba(212,165,116,0.3);
-      transform: translateY(-3px);
-    }
-    .hero-terminal {
-      margin-top: 4rem; position: relative;
-      animation: fadeInUp 1s 1s both;
-    }
-    .terminal-window {
-      background: rgba(20, 20, 30, 0.8);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px; overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-      backdrop-filter: blur(10px);
-      max-width: 700px; margin: 0 auto;
-      text-align: left;
-    }
-    .terminal-header {
-      display: flex; align-items: center; gap: 8px;
-      padding: 12px 16px;
-      background: rgba(255,255,255,0.03);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .terminal-dot {
-      width: 12px; height: 12px; border-radius: 50%;
-    }
-    .terminal-dot.red { background: #ff5f56; }
-    .terminal-dot.yellow { background: #ffbd2e; }
-    .terminal-dot.green { background: #27c93f; }
-    .terminal-title {
-      flex: 1; text-align: center; font-size: 0.8rem; opacity: 0.4;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .terminal-body {
-      padding: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
-      line-height: 2;
-    }
-    .terminal-line { display: flex; align-items: flex-start; margin-bottom: 0.3rem; }
-    .terminal-prompt { color: #d4a574; margin-right: 0.5rem; white-space: nowrap; }
-    .terminal-text { color: #a0a0b0; }
-    .terminal-text .cmd { color: #f0c89a; }
-    .terminal-text .flag { color: #7cacf0; }
-    .terminal-text .string { color: #8cd88c; }
-    .terminal-response { color: #666680; margin-left: 1.5rem; }
-    .typing-cursor {
-      display: inline-block; width: 8px; height: 18px;
-      background: #d4a574; margin-left: 4px;
-      animation: blink 1s step-end infinite;
-      vertical-align: text-bottom;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(40px); }
       to { opacity: 1; transform: translateY(0); }
@@ -259,551 +132,809 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===== PROBLEM ===== */
-    .problem {
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(232,147,122,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(100,160,230,0.05) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(200,160,220,0.04) 0%, transparent 50%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 920px; }
+    .hero-event-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(232,147,122,0.12);
+      border: 1px solid rgba(232,147,122,0.25);
+      border-radius: 50px; padding: 0.5rem 1.5rem;
+      font-size: 0.85rem; font-weight: 600; color: #f5b8a8;
+      margin-bottom: 1rem;
+      animation: fadeInDown 1s 0.1s both;
+    }
+    .hero-venue-info {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      flex-wrap: wrap; margin-bottom: 2rem;
+      animation: fadeInDown 1s 0.2s both;
+    }
+    .hero-venue-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.82rem; opacity: 0.5;
+    }
+    .hero h1 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800; line-height: 1.3; margin-bottom: 1.5rem;
+      animation: fadeInUp 1s 0.3s both;
+    }
+    .hero h1 .line1 {
+      display: block; font-size: 0.5em; color: #a0a0b8;
+      margin-bottom: 0.3em;
+    }
+    .hero h1 .line2 {
+      display: block;
+      background: linear-gradient(135deg, #e8937a, #f5c7a0, #f0a090);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero h1 .line3 {
+      display: block; font-size: 0.4em; color: #c0c0d0;
+      margin-top: 0.5em; letter-spacing: 0.05em;
+    }
+    .hero-sub {
+      font-size: 1.05rem; line-height: 2.2; opacity: 0.7;
+      margin-bottom: 3rem;
+      animation: fadeInUp 1s 0.5s both;
+    }
+    .hero-sub strong { color: #f5b8a8; opacity: 1; }
+    .hero-cta {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeInUp 1s 0.7s both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2rem; border-radius: 14px; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; border: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e8937a, #d4785f);
+      color: #fff; box-shadow: 0 4px 20px rgba(232,147,122,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(232,147,122,0.5);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      color: #e0e0e8; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(232,147,122,0.3);
+      transform: translateY(-3px);
+    }
+
+    /* ===== VENUE INFO ===== */
+    .venue {
+      padding: 6rem 0;
+      background: linear-gradient(180deg, rgba(13,13,24,1) 0%, rgba(20,16,30,1) 100%);
+    }
+    .venue .container { text-align: center; }
+    .venue-card {
+      max-width: 850px; margin: 3rem auto 0;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(232,147,122,0.12);
+      border-radius: 24px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .venue-left {
+      background: linear-gradient(135deg, rgba(232,147,122,0.08), rgba(232,147,122,0.02));
+      padding: 2.5rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .venue-left .emoji { font-size: 3rem; margin-bottom: 1rem; }
+    .venue-left h3 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;
+    }
+    .venue-left .sub {
+      font-size: 0.85rem; color: #e8937a; font-weight: 600; margin-bottom: 1rem;
+    }
+    .venue-left p { font-size: 0.88rem; opacity: 0.6; line-height: 1.9; }
+    .venue-right { padding: 2.5rem; text-align: left; }
+    .venue-info-row {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .venue-info-row:last-child { border-bottom: none; }
+    .venue-info-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .venue-info-label {
+      font-size: 0.75rem; color: #e8937a; font-weight: 600;
+      display: block; margin-bottom: 0.1rem;
+    }
+    .venue-info-value { font-size: 0.88rem; opacity: 0.75; }
+    .venue-features {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem;
+      justify-content: center;
+    }
+    .venue-tag {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.3rem 0.8rem; border-radius: 8px;
+      background: rgba(232,147,122,0.08);
+      border: 1px solid rgba(232,147,122,0.12);
+      font-size: 0.75rem; color: #f5b8a8;
+    }
+
+    /* ===== INTRO ===== */
+    .intro {
       padding: 8rem 0; position: relative;
-      background: linear-gradient(180deg, rgba(10,10,15,1) 0%, rgba(20,15,25,1) 100%);
     }
-    .problem-grid {
+    .intro .container { text-align: center; }
+    .intro-cards {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem; margin-top: 3rem;
+      gap: 2rem; margin-top: 3rem; text-align: left;
     }
-    .problem-card {
+    .intro-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px; padding: 2.5rem;
+      transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .intro-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, transparent, #e8937a, transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .intro-card:hover::before { opacity: 1; }
+    .intro-card:hover { transform: translateY(-5px); border-color: rgba(232,147,122,0.2); }
+    .intro-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+    .intro-card h3 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem; color: #fff;
+    }
+    .intro-card p { font-size: 0.92rem; opacity: 0.65; line-height: 2; }
+
+    /* ===== ANALOGY ===== */
+    .analogy { padding: 8rem 0; background: linear-gradient(180deg, rgba(13,13,24,1), rgba(20,16,30,1)); }
+    .analogy .container { text-align: center; }
+    .analogy-box {
+      max-width: 850px; margin: 3rem auto 0;
+      background: rgba(232,147,122,0.04);
+      border: 1px solid rgba(232,147,122,0.12);
+      border-radius: 24px; padding: 3rem;
+    }
+    .analogy-vs {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      gap: 2rem; align-items: center;
+    }
+    .analogy-side { text-align: center; }
+    .analogy-side .emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .analogy-side h3 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;
+    }
+    .analogy-side p { font-size: 0.85rem; opacity: 0.6; line-height: 1.8; }
+    .analogy-arrow {
+      font-size: 2rem; color: #e8937a;
+      animation: pulseArrow 2s ease infinite;
+    }
+    @keyframes pulseArrow {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    .analogy-caption {
+      margin-top: 2rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 1.05rem; line-height: 2;
+    }
+    .analogy-caption strong { color: #f5b8a8; }
+
+    /* ===== TERMINAL DEMO ===== */
+    .terminal-demo { padding: 8rem 0; }
+    .terminal-demo .container { text-align: center; }
+    .terminal-window {
+      background: rgba(20, 20, 32, 0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      max-width: 780px; margin: 3rem auto 0; text-align: left;
+    }
+    .terminal-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+    .terminal-title {
+      flex: 1; text-align: center; font-size: 0.8rem; opacity: 0.4;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .terminal-body {
+      padding: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      line-height: 2; min-height: 280px;
+    }
+    .terminal-line { display: flex; align-items: flex-start; margin-bottom: 0.3rem; }
+    .terminal-prompt { color: #e8937a; margin-right: 0.5rem; white-space: nowrap; }
+    .terminal-text { color: #b0b0c0; }
+    .terminal-text .cmd { color: #f5b8a8; }
+    .terminal-response { color: #666680; margin-left: 1.5rem; }
+    .typing-cursor {
+      display: inline-block; width: 8px; height: 16px;
+      background: #e8937a; margin-left: 4px;
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ===== SKILL SECTION ===== */
+    .skill-section {
+      padding: 8rem 0;
+      background: linear-gradient(180deg, rgba(13,13,24,1), rgba(20,16,30,1));
+    }
+    .skill-section .container { text-align: center; }
+    .skill-what {
+      max-width: 800px; margin: 3rem auto 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+      text-align: left;
+    }
+    .skill-visual {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .skill-file-box {
+      background: rgba(20,20,32,0.9);
+      border: 1px solid rgba(100,180,255,0.15);
+      border-radius: 14px; padding: 1.2rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      width: 100%; line-height: 1.8;
+    }
+    .skill-file-box .path { color: #7cacf0; font-weight: 700; margin-bottom: 0.3rem; display: block; }
+    .skill-file-box .content { color: #888898; }
+    .skill-file-box .highlight { color: #f5b8a8; }
+    .skill-file-box .comment { color: #555568; }
+    .skill-arrow-down {
+      font-size: 1.5rem; color: #e8937a;
+      animation: bounceDown 1.5s ease infinite;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    .skill-result-box {
+      background: rgba(80,180,120,0.06);
+      border: 1px solid rgba(80,180,120,0.15);
+      border-radius: 14px; padding: 1.2rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      width: 100%; line-height: 1.8;
+    }
+    .skill-result-box .path { color: #80d0a0; font-weight: 700; margin-bottom: 0.3rem; display: block; }
+    .skill-result-box .content { color: #888898; }
+    .skill-text p { opacity: 0.65; font-size: 0.95rem; line-height: 2; margin-bottom: 1rem; }
+    .skill-text p strong { color: #f5b8a8; opacity: 1; }
+
+    .skill-examples {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem; margin-top: 4rem; text-align: left;
+    }
+    .skill-ex-card {
       background: rgba(255,255,255,0.02);
       border: 1px solid rgba(255,255,255,0.06);
       border-radius: 20px; padding: 2rem;
-      transition: all 0.4s ease;
-      position: relative; overflow: hidden;
+      transition: all 0.4s;
     }
-    .problem-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, transparent, #e05555, transparent);
-      opacity: 0; transition: opacity 0.4s;
-    }
-    .problem-card:hover::before { opacity: 1; }
-    .problem-card:hover {
+    .skill-ex-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(224, 85, 85, 0.2);
-      background: rgba(224, 85, 85, 0.03);
+      border-color: rgba(232,147,122,0.2);
     }
-    .problem-icon {
-      width: 56px; height: 56px; border-radius: 16px;
-      background: rgba(224, 85, 85, 0.1);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; margin-bottom: 1.5rem;
+    .skill-ex-card .emoji { font-size: 1.8rem; display: block; margin-bottom: 0.8rem; }
+    .skill-ex-card h4 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem;
     }
-    .problem-card h3 {
-      font-size: 1.15rem; font-weight: 700; margin-bottom: 0.8rem; color: #fff;
+    .skill-ex-card .cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: #e8937a;
+      background: rgba(232,147,122,0.08);
+      padding: 0.2rem 0.6rem; border-radius: 6px;
+      display: inline-block; margin-bottom: 0.5rem;
     }
-    .problem-card p { font-size: 0.9rem; opacity: 0.6; line-height: 1.8; }
-
-    /* ===== WHAT IS ===== */
-    .what-is {
-      padding: 8rem 0; position: relative;
-    }
-    .what-is-wrapper {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
-    }
-    .what-is-visual {
-      position: relative; display: flex; justify-content: center; align-items: center;
-    }
-    .orbit-ring {
-      width: 320px; height: 320px; border-radius: 50%;
-      border: 1px dashed rgba(212,165,116,0.15);
-      position: relative;
-      animation: slowSpin 30s linear infinite;
-    }
-    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .orbit-item {
-      position: absolute; width: 56px; height: 56px;
-      border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem;
-      background: rgba(20,20,30,0.9); border: 1px solid rgba(212,165,116,0.2);
-      animation: slowSpin 30s linear infinite reverse;
-    }
-    .orbit-item:nth-child(1) { top: -28px; left: 50%; transform: translateX(-50%); }
-    .orbit-item:nth-child(2) { top: 50%; right: -28px; transform: translateY(-50%); }
-    .orbit-item:nth-child(3) { bottom: -28px; left: 50%; transform: translateX(-50%); }
-    .orbit-item:nth-child(4) { top: 50%; left: -28px; transform: translateY(-50%); }
-    .orbit-center {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 100px; height: 100px; border-radius: 24px;
-      background: linear-gradient(135deg, #d4a574, #c4956a);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.5rem; font-weight: 900; color: #0a0a0f;
-      box-shadow: 0 0 60px rgba(212,165,116,0.3);
-    }
-    .what-is-text .section-title { margin-top: 0; }
-    .what-is-text p { opacity: 0.7; font-size: 1rem; line-height: 2; }
-    .what-is-features {
-      list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;
-    }
-    .what-is-features li {
-      display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem;
-    }
-    .check-icon {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: rgba(212,165,116,0.15); color: #d4a574;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; flex-shrink: 0;
-    }
+    .skill-ex-card p { font-size: 0.82rem; opacity: 0.55; line-height: 1.8; }
 
     /* ===== FEATURES ===== */
-    .features {
-      padding: 8rem 0; position: relative;
-      background: linear-gradient(180deg, rgba(10,10,15,1) 0%, rgba(15,12,20,1) 50%, rgba(10,10,15,1) 100%);
-    }
+    .features { padding: 8rem 0; }
     .features .container { text-align: center; }
     .features-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem; margin-top: 4rem; text-align: left;
     }
     .feature-card {
       background: rgba(255,255,255,0.02);
       border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 20px; padding: 2.5rem;
+      border-radius: 24px; padding: 2.5rem;
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative; overflow: hidden;
     }
     .feature-card::after {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(212,165,116,0.06) 0%, transparent 60%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(232,147,122,0.06) 0%, transparent 60%);
       opacity: 0; transition: opacity 0.3s;
     }
     .feature-card:hover::after { opacity: 1; }
     .feature-card:hover {
       transform: translateY(-8px);
-      border-color: rgba(212,165,116,0.2);
+      border-color: rgba(232,147,122,0.2);
       box-shadow: 0 20px 50px rgba(0,0,0,0.3);
     }
-    .feature-icon {
-      width: 64px; height: 64px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(212,165,116,0.15), rgba(212,165,116,0.05));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem; margin-bottom: 1.5rem;
-      position: relative; z-index: 1;
+    .feature-emoji {
+      font-size: 2rem; margin-bottom: 1rem;
+      display: block; position: relative; z-index: 1;
     }
     .feature-card h3 {
-      font-size: 1.2rem; font-weight: 700; color: #fff;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: #fff;
       margin-bottom: 0.8rem; position: relative; z-index: 1;
     }
     .feature-card p {
-      font-size: 0.9rem; opacity: 0.6; line-height: 1.8;
+      font-size: 0.88rem; opacity: 0.6; line-height: 2;
       position: relative; z-index: 1;
     }
 
-    /* ===== HOW IT WORKS ===== */
-    .how-it-works { padding: 8rem 0; }
-    .how-it-works .container { text-align: center; }
+    /* ===== BEFORE AFTER ===== */
+    .before-after { padding: 8rem 0; background: linear-gradient(180deg, rgba(13,13,24,1), rgba(20,16,30,1)); }
+    .before-after .container { text-align: center; }
+    .ba-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-top: 3rem; max-width: 900px; margin-left: auto; margin-right: auto;
+    }
+    .ba-card { border-radius: 24px; padding: 2.5rem; text-align: left; transition: all 0.4s; }
+    .ba-card.before { background: rgba(120,80,80,0.08); border: 1px solid rgba(200,100,100,0.15); }
+    .ba-card.after { background: rgba(80,150,120,0.08); border: 1px solid rgba(100,200,150,0.15); }
+    .ba-card:hover { transform: translateY(-5px); }
+    .ba-label {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      padding: 0.3rem 0.8rem; border-radius: 8px;
+      display: inline-block; margin-bottom: 1.2rem;
+    }
+    .before .ba-label { background: rgba(200,100,100,0.15); color: #e08080; }
+    .after .ba-label { background: rgba(100,200,150,0.15); color: #80d0a0; }
+    .ba-card h3 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 1rem;
+    }
+    .ba-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .ba-list li { font-size: 0.88rem; opacity: 0.7; display: flex; align-items: center; gap: 0.5rem; line-height: 1.6; }
+    .ba-list li span { flex-shrink: 0; }
+
+    /* ===== STEPS ===== */
+    .steps-section { padding: 8rem 0; }
+    .steps-section .container { text-align: center; }
     .steps {
-      display: flex; justify-content: center; gap: 2rem;
-      margin-top: 4rem; flex-wrap: wrap; position: relative;
+      display: flex; justify-content: center; gap: 1.5rem;
+      margin-top: 4rem; flex-wrap: wrap;
     }
     .step {
-      flex: 1; min-width: 220px; max-width: 300px;
-      text-align: center; position: relative;
-    }
-    .step-number {
-      width: 72px; height: 72px; border-radius: 50%;
-      background: linear-gradient(135deg, rgba(212,165,116,0.2), rgba(212,165,116,0.05));
-      border: 2px solid rgba(212,165,116,0.3);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; font-weight: 900; color: #d4a574;
-      margin: 0 auto 1.5rem;
-      transition: all 0.4s;
-    }
-    .step:hover .step-number {
-      background: linear-gradient(135deg, #d4a574, #c4956a);
-      color: #0a0a0f; border-color: #d4a574;
-      transform: scale(1.1);
-      box-shadow: 0 0 30px rgba(212,165,116,0.3);
-    }
-    .step h3 {
-      font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem;
-    }
-    .step p { font-size: 0.85rem; opacity: 0.6; line-height: 1.8; }
-    .step-connector {
-      position: absolute; top: 36px; right: -1rem; width: 2rem; height: 2px;
-      background: linear-gradient(90deg, rgba(212,165,116,0.3), rgba(212,165,116,0.1));
-    }
-    .step:last-child .step-connector { display: none; }
-
-    /* ===== DEMO ===== */
-    .demo {
-      padding: 8rem 0;
-      background: linear-gradient(180deg, rgba(10,10,15,1), rgba(18,15,25,1));
-    }
-    .demo .container { text-align: center; }
-    .demo-terminal {
-      margin-top: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;
-    }
-    .demo-terminal .terminal-body {
-      min-height: 250px;
-    }
-    .demo-line {
-      opacity: 0; animation: typeLine 0.5s ease forwards;
-    }
-
-    /* ===== USE CASES ===== */
-    .use-cases { padding: 8rem 0; }
-    .use-cases .container { text-align: center; }
-    .use-cases-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 2rem; margin-top: 4rem; text-align: left;
-    }
-    .use-case-card {
+      flex: 1; min-width: 200px; max-width: 280px;
+      text-align: center;
       background: rgba(255,255,255,0.02);
       border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 20px; padding: 2.5rem;
-      display: flex; gap: 1.5rem;
-      transition: all 0.4s ease;
+      border-radius: 24px; padding: 2rem 1.5rem;
+      transition: all 0.4s;
     }
-    .use-case-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(212,165,116,0.2);
-      background: rgba(212,165,116,0.02);
-    }
-    .use-case-icon {
-      width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(212,165,116,0.15), rgba(212,165,116,0.05));
+    .step:hover { transform: translateY(-5px); border-color: rgba(232,147,122,0.2); }
+    .step-number {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(232,147,122,0.2), rgba(232,147,122,0.05));
+      border: 2px solid rgba(232,147,122,0.3);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1.3rem; font-weight: 800; color: #e8937a;
+      margin: 0 auto 1.2rem; transition: all 0.4s;
     }
-    .use-case-card h3 {
-      font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;
+    .step:hover .step-number {
+      background: linear-gradient(135deg, #e8937a, #d4785f);
+      color: #fff; border-color: #e8937a; transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(232,147,122,0.3);
     }
-    .use-case-card p { font-size: 0.9rem; opacity: 0.6; line-height: 1.8; }
+    .step h3 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem;
+    }
+    .step p { font-size: 0.82rem; opacity: 0.6; line-height: 1.8; }
+    .step code {
+      display: inline-block; background: rgba(232,147,122,0.1);
+      color: #f5b8a8; padding: 0.2rem 0.6rem; border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      margin-top: 0.5rem;
+    }
 
-    /* ===== COMPARISON ===== */
-    .comparison {
+    /* ===== WHO FOR ===== */
+    .who-for {
       padding: 8rem 0;
-      background: linear-gradient(180deg, rgba(10,10,15,1), rgba(15,12,20,1));
+      background: linear-gradient(180deg, rgba(13,13,24,1), rgba(20,16,30,1));
     }
-    .comparison .container { text-align: center; }
-    .comparison-table {
-      margin-top: 4rem; max-width: 800px; margin-left: auto; margin-right: auto;
-      border-radius: 20px; overflow: hidden;
+    .who-for .container { text-align: center; }
+    .who-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+    .who-card {
+      background: rgba(255,255,255,0.02);
       border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px; padding: 2rem; text-align: center;
+      transition: all 0.4s;
     }
-    .comparison-row {
-      display: grid; grid-template-columns: 1fr 1fr 1fr;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+    .who-card:hover { transform: translateY(-5px); border-color: rgba(232,147,122,0.2); }
+    .who-card .emoji { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+    .who-card h3 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;
     }
-    .comparison-row:last-child { border-bottom: none; }
-    .comparison-cell {
-      padding: 1.2rem 1.5rem; font-size: 0.9rem;
-      display: flex; align-items: center; justify-content: center;
+    .who-card p { font-size: 0.82rem; opacity: 0.6; line-height: 1.8; }
+
+    /* ===== FAQ ===== */
+    .faq { padding: 8rem 0; }
+    .faq .container { max-width: 800px; text-align: center; }
+    .faq-list { margin-top: 3rem; text-align: left; }
+    .faq-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; margin-bottom: 1rem;
+      overflow: hidden; transition: all 0.3s;
     }
-    .comparison-header {
-      background: rgba(212,165,116,0.08);
+    .faq-item:hover { border-color: rgba(232,147,122,0.15); }
+    .faq-q {
+      padding: 1.2rem 1.5rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 700; font-size: 0.95rem; color: #fff;
+      font-family: 'M PLUS Rounded 1c', sans-serif; user-select: none;
     }
-    .comparison-header .comparison-cell {
-      font-weight: 700; color: #d4a574; font-size: 0.95rem;
-    }
-    .comparison-label {
-      justify-content: flex-start !important; font-weight: 600; color: #fff;
-    }
-    .comparison-cell.good { color: #8cd88c; }
-    .comparison-cell.mid { color: #ffbd2e; }
-    .comparison-cell.bad { color: #e06060; opacity: 0.7; }
+    .faq-q .arrow { font-size: 1.2rem; color: #e8937a; transition: transform 0.3s; }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0 1.5rem; }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.5rem; }
+    .faq-a p { font-size: 0.88rem; opacity: 0.65; line-height: 2; }
 
     /* ===== CTA ===== */
     .cta {
       padding: 8rem 0; text-align: center; position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(13,13,24,1), rgba(18,15,28,1));
     }
     .cta-glow {
       position: absolute; top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(212,165,116,0.08) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(232,147,122,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
     .cta-content { position: relative; z-index: 1; }
     .cta h2 {
-      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #fff;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: #fff;
       margin-bottom: 1.5rem;
     }
-    .cta p { font-size: 1.1rem; opacity: 0.6; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .cta p { font-size: 1rem; opacity: 0.6; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 2; }
     .cta-install {
       display: inline-flex; align-items: center; gap: 1rem;
-      background: rgba(20,20,30,0.8); border: 1px solid rgba(212,165,116,0.2);
+      background: rgba(20,20,32,0.8); border: 1px solid rgba(232,147,122,0.2);
       border-radius: 14px; padding: 1rem 2rem;
-      font-family: 'JetBrains Mono', monospace; font-size: 1.1rem;
-      color: #d4a574; cursor: pointer;
-      transition: all 0.3s;
-      margin-bottom: 2rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;
+      color: #e8937a; cursor: pointer; transition: all 0.3s;
+      margin-bottom: 1rem;
     }
     .cta-install:hover {
-      border-color: #d4a574;
-      box-shadow: 0 0 30px rgba(212,165,116,0.2);
+      border-color: #e8937a;
+      box-shadow: 0 0 30px rgba(232,147,122,0.2);
       transform: translateY(-2px);
     }
     .cta-install .copy-icon { opacity: 0.5; font-size: 0.9rem; }
-    .cta-install .copy-icon:hover { opacity: 1; }
-    .cta-copied {
-      font-size: 0.85rem; color: #8cd88c; opacity: 0; transition: opacity 0.3s;
-      height: 1.5rem;
-    }
+    .cta-copied { font-size: 0.85rem; color: #8cd88c; opacity: 0; transition: opacity 0.3s; height: 1.5rem; }
     .cta-copied.show { opacity: 1; }
+    .cta-note {
+      margin-top: 2.5rem; padding: 1.5rem 2rem;
+      background: rgba(232,147,122,0.05);
+      border: 1px solid rgba(232,147,122,0.1);
+      border-radius: 16px;
+      max-width: 550px; margin-left: auto; margin-right: auto;
+      font-size: 0.88rem; opacity: 0.7; line-height: 2;
+    }
 
     /* ===== FOOTER ===== */
     footer {
       padding: 3rem 0; text-align: center;
       border-top: 1px solid rgba(255,255,255,0.05);
     }
-    footer p { font-size: 0.8rem; opacity: 0.3; }
-
-    /* ===== Counter Animation ===== */
-    .stats {
-      display: flex; justify-content: center; gap: 4rem;
-      margin-top: 4rem; flex-wrap: wrap;
+    footer .footer-logo {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #e8937a;
     }
-    .stat { text-align: center; }
-    .stat-number {
-      font-size: 3rem; font-weight: 900; color: #d4a574;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .stat-label { font-size: 0.85rem; opacity: 0.5; margin-top: 0.3rem; }
+    footer p { font-size: 0.75rem; opacity: 0.3; }
 
     /* ===== Responsive ===== */
-    @media (max-width: 900px) {
+    @media (max-width: 768px) {
+      .venue-card { grid-template-columns: 1fr; }
+      .skill-what { grid-template-columns: 1fr; }
       .features-grid { grid-template-columns: 1fr; }
-      .what-is-wrapper { grid-template-columns: 1fr; text-align: center; }
-      .what-is-visual { margin-bottom: 2rem; }
-      .use-cases-grid { grid-template-columns: 1fr; }
-      .comparison-cell { padding: 0.8rem; font-size: 0.8rem; }
+      .ba-grid { grid-template-columns: 1fr; }
+      .analogy-vs { grid-template-columns: 1fr; gap: 1rem; }
+      .analogy-arrow { transform: rotate(90deg); }
       .steps { flex-direction: column; align-items: center; }
-      .step-connector { display: none !important; }
-      .stats { gap: 2rem; }
+      .who-grid { grid-template-columns: 1fr; }
+      .skill-examples { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-    }
-
-    /* ===== Typewriter for demo ===== */
-    @keyframes typeLine {
-      from { opacity: 0; transform: translateX(-10px); }
-      to { opacity: 1; transform: translateX(0); }
+      .hero-venue-info { gap: 0.8rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Particles -->
+  <!-- Particles (Peach Blossoms) -->
   <div class="particles" id="particles"></div>
 
   <!-- Navigation -->
   <nav id="navbar">
-    <div class="nav-logo">Claude Code</div>
+    <div class="nav-logo">
+      <span class="peach">&#x1F351;</span>
+      <span class="nav-logo-text">せとうちAI勉強会</span>
+    </div>
     <ul class="nav-links">
-      <li><a href="#problem">課題</a></li>
-      <li><a href="#what-is">概要</a></li>
-      <li><a href="#features">機能</a></li>
-      <li><a href="#how-it-works">使い方</a></li>
+      <li><a href="#venue">会場</a></li>
+      <li><a href="#intro">Claude Codeとは</a></li>
+      <li><a href="#skill">Skill機能</a></li>
       <li><a href="#demo">デモ</a></li>
-      <li><a href="#use-cases">活用例</a></li>
-      <li><a href="#cta">導入</a></li>
+      <li><a href="#features">できること</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
   </nav>
 
   <!-- ========== HERO ========== -->
   <section class="hero" id="hero">
     <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
     <div class="hero-content">
-      <div class="hero-eyecatch">
-        <span class="line"></span>
-        Anthropic Official CLI
-        <span class="line"></span>
+      <div class="hero-event-badge">
+        &#x1F3AF; 第2回 せとうちAI勉強会
+      </div>
+      <div class="hero-venue-info">
+        <span class="hero-venue-tag">&#x1F4CD; 岡山・ももスタ</span>
+        <span class="hero-venue-tag">&#x1F4C5; 2026年</span>
+        <span class="hero-venue-tag">&#x1F351; ももたろうスタートアップカフェ</span>
       </div>
       <h1>
-        <span class="line1">コードを書く、その先へ。</span>
-        <span class="line2">Claude Code</span>
+        <span class="line1">IT初心者でもわかる！</span>
+        <span class="line2">Claude Code Skill を使おう</span>
+        <span class="line3">&#x2014; 日本語でお願いするだけで、AIがコードを書いてくれる &#x2014;</span>
       </h1>
       <p class="hero-sub">
-        ターミナルに住むAIエンジニア。<br />
-        コードの理解・生成・リファクタ・デバッグをすべて自然言語で。<br />
-        開発速度を圧倒的に加速させる、次世代のペアプログラマー。
+        「プログラミング？難しそう…」そんなあなたにこそ知ってほしい。<br />
+        <strong>日本語で話しかけるだけ</strong>で、Webサイトもアプリも作れる時代。<br />
+        今日はその使い方を、ももスタでやさしく体験しましょう！
       </p>
       <div class="hero-cta">
-        <a href="#cta" class="btn btn-primary">
-          <span>今すぐ始める</span>
-          <span>&rarr;</span>
+        <a href="#intro" class="btn btn-primary">
+          <span>まずは知ってみよう</span>
+          <span>&#x2193;</span>
         </a>
-        <a href="#features" class="btn btn-secondary">
-          <span>機能を見る</span>
+        <a href="#demo" class="btn btn-secondary">
+          <span>動いてるところを見る</span>
         </a>
       </div>
-      <div class="hero-terminal">
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-dot red"></div>
-            <div class="terminal-dot yellow"></div>
-            <div class="terminal-dot green"></div>
-            <div class="terminal-title">Terminal - claude</div>
-          </div>
-          <div class="terminal-body" id="heroTerminal">
-            <div class="terminal-line">
-              <span class="terminal-prompt">$</span>
-              <span class="terminal-text"><span class="cmd">claude</span> <span class="string">"ログイン機能にバリデーションを追加して"</span></span>
-            </div>
-            <div class="terminal-response">
-              &#x1F50D; src/auth/login.ts を解析中...<br />
-              &#x1F4DD; バリデーションロジックを追加しました<br />
-              &#x2705; テスト 3件追加・全件パス<br />
-              &#x1F4E6; 変更を3ファイルに適用しました
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ========== PROBLEM ========== -->
-  <section class="problem" id="problem">
-    <div class="container">
-      <div class="fade-up" style="text-align:center;">
-        <span class="section-badge">PROBLEM</span>
-        <h2 class="section-title">こんな課題、<span class="gradient-text">ありませんか？</span></h2>
-      </div>
-      <div class="problem-grid">
-        <div class="problem-card fade-up" style="transition-delay: 0.1s;">
-          <div class="problem-icon">&#x23F3;</div>
-          <h3>ググる時間 > 書く時間</h3>
-          <p>APIの使い方、エラーの解決法…調べ物に開発時間の大半が奪われていませんか？</p>
-        </div>
-        <div class="problem-card fade-up" style="transition-delay: 0.2s;">
-          <div class="problem-icon">&#x1F92F;</div>
-          <h3>巨大コードベースの把握</h3>
-          <p>何万行ものコードを読み解くのに何日もかかる。新メンバーのキャッチアップが遅い。</p>
-        </div>
-        <div class="problem-card fade-up" style="transition-delay: 0.3s;">
-          <div class="problem-icon">&#x1F4CB;</div>
-          <h3>定型作業の繰り返し</h3>
-          <p>テスト作成、ドキュメント更新、リファクタリング…退屈だが必要な作業が山積み。</p>
-        </div>
-        <div class="problem-card fade-up" style="transition-delay: 0.4s;">
-          <div class="problem-icon">&#x1F6A7;</div>
-          <h3>レビュー待ちのボトルネック</h3>
-          <p>PRを出してもレビューが返ってこない。チーム開発のスピードが落ちている。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== WHAT IS ========== -->
-  <section class="what-is" id="what-is">
-    <div class="container">
-      <div class="what-is-wrapper">
-        <div class="what-is-visual scale-in">
-          <div class="orbit-ring">
-            <div class="orbit-item">&#x1F4C1;</div>
-            <div class="orbit-item">&#x1F527;</div>
-            <div class="orbit-item">&#x1F9EA;</div>
-            <div class="orbit-item">&#x1F4AC;</div>
-          </div>
-          <div class="orbit-center">C</div>
-        </div>
-        <div class="what-is-text fade-right">
-          <span class="section-badge">WHAT IS CLAUDE CODE?</span>
-          <h2 class="section-title">ターミナルで動く<br /><span class="gradient-text">AIペアプログラマー</span></h2>
-          <p>
-            Claude CodeはAnthropicが公式に提供するCLIツール。
-            エディタを選ばず、ターミナルから直接Claudeに指示を出すだけで、
-            コードの生成・編集・テスト・デバッグを自律的に実行します。
-          </p>
-          <ul class="what-is-features">
-            <li><span class="check-icon">&#x2713;</span>プロジェクト全体のコンテキストを自動把握</li>
-            <li><span class="check-icon">&#x2713;</span>ファイルの読み書き・コマンド実行が可能</li>
-            <li><span class="check-icon">&#x2713;</span>Gitとの深い統合（コミット・PR作成）</li>
-            <li><span class="check-icon">&#x2713;</span>既存のワークフローを壊さない</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FEATURES ========== -->
-  <section class="features" id="features">
+  <!-- ========== VENUE ========== -->
+  <section class="venue" id="venue">
     <div class="container">
       <div class="fade-up">
-        <span class="section-badge">FEATURES</span>
-        <h2 class="section-title">開発を変える <span class="gradient-text">6つの機能</span></h2>
-        <p style="opacity:0.6; max-width:600px; margin:0 auto;">
-          Claude Codeは単なるコード生成ツールではありません。<br />
-          開発プロセス全体を支援する統合エージェントです。
+        <span class="section-badge">&#x1F3E0; VENUE</span>
+        <h2 class="section-title">今日の会場 <span class="gradient-text">ももスタ</span></h2>
+        <p class="sub-text">
+          岡山駅から徒歩3分。起業・スタートアップを応援する無料のコワーキングスペースです。
         </p>
       </div>
-      <div class="features-grid">
-        <div class="feature-card fade-up" style="transition-delay:0.1s;">
-          <div class="feature-icon">&#x1F4A1;</div>
-          <h3>コード理解 & 質問</h3>
-          <p>「この関数は何をしている？」「バグの原因はどこ？」— コードベース全体を理解した上で的確に回答します。</p>
+      <div class="venue-card fade-up" style="transition-delay:0.2s;">
+        <div class="venue-left">
+          <span class="emoji">&#x1F351;</span>
+          <h3>ももたろうスタートアップカフェ</h3>
+          <div class="sub">Wonderwall ももスタ</div>
+          <p>
+            岡山市・中国銀行・トマト銀行・おかやま信用金庫・岡山商工会議所・中四国TSUTAYAが共同で運営する、スタートアップ支援拠点。無料セミナーも定期開催中！
+          </p>
         </div>
-        <div class="feature-card fade-up" style="transition-delay:0.15s;">
-          <div class="feature-icon">&#x270F;&#xFE0F;</div>
-          <h3>コード生成 & 編集</h3>
-          <p>新機能の実装からリファクタリングまで。既存コードのスタイルに合わせて自然にコードを書きます。</p>
+        <div class="venue-right">
+          <div class="venue-info-row">
+            <span class="venue-info-icon">&#x1F4CD;</span>
+            <div>
+              <span class="venue-info-label">所在地</span>
+              <span class="venue-info-value">岡山市北区駅前町1-8-18<br />イコットニコット（ICOTNICOT）内</span>
+            </div>
+          </div>
+          <div class="venue-info-row">
+            <span class="venue-info-icon">&#x1F689;</span>
+            <div>
+              <span class="venue-info-label">アクセス</span>
+              <span class="venue-info-value">JR岡山駅から徒歩3分（駅直結）</span>
+            </div>
+          </div>
+          <div class="venue-info-row">
+            <span class="venue-info-icon">&#x1F554;</span>
+            <div>
+              <span class="venue-info-label">営業時間</span>
+              <span class="venue-info-value">10:00 - 22:00（会議室 11:00-21:00）</span>
+            </div>
+          </div>
+          <div class="venue-info-row">
+            <span class="venue-info-icon">&#x1F4B0;</span>
+            <div>
+              <span class="venue-info-label">利用料金</span>
+              <span class="venue-info-value">無料（コワーキングスペース）</span>
+            </div>
+          </div>
         </div>
-        <div class="feature-card fade-up" style="transition-delay:0.2s;">
-          <div class="feature-icon">&#x1F9EA;</div>
-          <h3>テスト自動生成</h3>
-          <p>ユニットテスト・統合テストを自動作成。テストの実行・修正まで自律的に行います。</p>
+      </div>
+      <div class="venue-features fade-up" style="transition-delay:0.3s;">
+        <span class="venue-tag">&#x1F4F6; 高速Wi-Fi</span>
+        <span class="venue-tag">&#x1F50C; 全席電源完備</span>
+        <span class="venue-tag">&#x1F4DA; ビジネス書棚</span>
+        <span class="venue-tag">&#x1F3A5; セミナールーム</span>
+        <span class="venue-tag">&#x1F5A8;&#xFE0F; プリンタ利用可</span>
+        <span class="venue-tag">&#x1F3E2; 貸し会議室</span>
+        <span class="venue-tag">&#x1F4F7; WEB会議用カメラ</span>
+        <span class="venue-tag">&#x1F3A7; ヘッドセット貸出</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTRO ========== -->
+  <section class="intro" id="intro">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">&#x1F914; WHAT IS CLAUDE CODE?</span>
+        <h2 class="section-title">そもそも Claude Code って <span class="gradient-text">なに？</span></h2>
+        <p class="sub-text">
+          Claude Code（クロード・コード）は、AI企業 Anthropic が作った<br />
+          <strong style="color:#f5b8a8">「日本語で指示するだけで、プログラムを書いてくれるAIツール」</strong>です。
+        </p>
+      </div>
+      <div class="intro-cards">
+        <div class="intro-card fade-up" style="transition-delay:0.1s;">
+          <span class="intro-icon">&#x1F4AC;</span>
+          <h3>日本語で話しかけるだけ</h3>
+          <p>「お問い合わせフォームを作って」「この色をピンクに変えて」など、普段使いの日本語でOK。専門用語は不要です。</p>
         </div>
-        <div class="feature-card fade-up" style="transition-delay:0.25s;">
-          <div class="feature-icon">&#x1F41B;</div>
-          <h3>デバッグ支援</h3>
-          <p>エラーログを貼るだけでOK。原因を特定し、修正コードまで提案。スタックトレースも読み解きます。</p>
+        <div class="intro-card fade-up" style="transition-delay:0.2s;">
+          <span class="intro-icon">&#x1F916;</span>
+          <h3>AIが自動でコードを書く</h3>
+          <p>指示を理解したAIが、必要なファイルを自動で作成・編集。数百行のプログラムも数分で完成します。</p>
         </div>
-        <div class="feature-card fade-up" style="transition-delay:0.3s;">
-          <div class="feature-icon">&#x1F500;</div>
-          <h3>Git連携</h3>
-          <p>適切なコミットメッセージ生成、PR作成、コンフリクト解決。チーム開発のワークフローに統合。</p>
-        </div>
-        <div class="feature-card fade-up" style="transition-delay:0.35s;">
-          <div class="feature-icon">&#x1F680;</div>
-          <h3>マルチファイル操作</h3>
-          <p>複数ファイルにまたがる変更も一度の指示で完了。プロジェクト横断的なリファクタリングもお任せ。</p>
+        <div class="intro-card fade-up" style="transition-delay:0.3s;">
+          <span class="intro-icon">&#x1F4BB;</span>
+          <h3>ターミナル（黒い画面）で動く</h3>
+          <p>ちょっと渋い見た目の「黒い画面」で使うツール。見た目は地味でも、できることは超パワフルです。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== HOW IT WORKS ========== -->
-  <section class="how-it-works" id="how-it-works">
+  <!-- ========== ANALOGY ========== -->
+  <section class="analogy" id="analogy">
     <div class="container">
       <div class="fade-up">
-        <span class="section-badge">HOW IT WORKS</span>
-        <h2 class="section-title">たった <span class="gradient-text">3ステップ</span> で開始</h2>
+        <span class="section-badge">&#x1F4A1; たとえるなら</span>
+        <h2 class="section-title">ChatGPT と何が <span class="gradient-text">違うの？</span></h2>
       </div>
-      <div class="steps">
-        <div class="step fade-up" style="transition-delay:0.1s;">
-          <div class="step-number">1</div>
-          <h3>インストール</h3>
-          <p><code style="color:#d4a574;">npm i -g @anthropic-ai/claude-code</code><br />ワンコマンドでセットアップ完了。</p>
-          <div class="step-connector"></div>
+      <div class="analogy-box scale-in" style="transition-delay:0.2s;">
+        <div class="analogy-vs">
+          <div class="analogy-side">
+            <span class="emoji">&#x1F468;&#x200D;&#x1F373;</span>
+            <h3>ChatGPT</h3>
+            <p>「レシピを教えてくれる<br />料理の先生」<br /><br />コードは教えてくれるけど<br />自分でコピペして使う必要あり</p>
+          </div>
+          <div class="analogy-arrow">&#x27A1;&#xFE0F;</div>
+          <div class="analogy-side">
+            <span class="emoji">&#x1F468;&#x200D;&#x1F52C;</span>
+            <h3>Claude Code</h3>
+            <p>「キッチンに立って<br />料理してくれるシェフ」<br /><br />ファイルの作成・編集・実行<br />全部やってくれる</p>
+          </div>
         </div>
-        <div class="step fade-up" style="transition-delay:0.2s;">
-          <div class="step-number">2</div>
-          <h3>プロジェクトで起動</h3>
-          <p>プロジェクトディレクトリで <code style="color:#d4a574;">claude</code> を実行。自動でコードベースを把握。</p>
-          <div class="step-connector"></div>
-        </div>
-        <div class="step fade-up" style="transition-delay:0.3s;">
-          <div class="step-number">3</div>
-          <h3>自然言語で指示</h3>
-          <p>日本語でやりたいことを伝えるだけ。Claudeが理解し、コードを生成・編集します。</p>
+        <div class="analogy-caption">
+          &#x1F351; つまり Claude Code は<strong>「お願いするだけで、実際にやってくれる」</strong>のが最大の違い！
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== DEMO ========== -->
-  <section class="demo" id="demo">
+  <!-- ========== SKILL SECTION ========== -->
+  <section class="skill-section" id="skill">
     <div class="container">
       <div class="fade-up">
-        <span class="section-badge">LIVE DEMO</span>
-        <h2 class="section-title">実際の <span class="gradient-text">操作イメージ</span></h2>
+        <span class="section-badge">&#x2728; TODAY'S THEME</span>
+        <h2 class="section-title">今日のテーマ：<span class="gradient-text">Claude Code Skill</span></h2>
+        <p class="sub-text">
+          Skill（スキル）は、Claude Code に<strong style="color:#f5b8a8">「自分だけのスラッシュコマンド」</strong>を追加できる機能。<br />
+          よく使う作業を登録しておけば、一言で呼び出せます！
+        </p>
       </div>
-      <div class="demo-terminal fade-up" style="transition-delay:0.2s;">
+      <div class="skill-what fade-up" style="transition-delay:0.2s;">
+        <div class="skill-visual">
+          <div class="skill-file-box">
+            <span class="path">&#x1F4C2; .claude/skills/review/SKILL.md</span>
+            <span class="comment"># コードレビュースキル</span><br />
+            <span class="content">このスキルが呼ばれたら、</span><br />
+            <span class="highlight">変更されたファイルを確認し、</span><br />
+            <span class="highlight">改善点をわかりやすく日本語で指摘</span><br />
+            <span class="content">してください。</span>
+          </div>
+          <div class="skill-arrow-down">&#x2B07;&#xFE0F;</div>
+          <div class="skill-result-box">
+            <span class="path">&#x1F3AF; ターミナルで実行</span>
+            <span class="content">> <span style="color:#f5b8a8">/review</span></span><br />
+            <span class="content" style="color:#80d0a0;">&#x2705; コードレビューを開始します！</span>
+          </div>
+        </div>
+        <div class="skill-text">
+          <p>
+            <strong>Skill = 「AIへの指示書」をファイルとして保存したもの。</strong><br />
+            一度書いておけば、<code style="color:#e8937a; background:rgba(232,147,122,0.1); padding:0.1rem 0.4rem; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:0.85rem;">/コマンド名</code> で何度でも呼び出せます。
+          </p>
+          <p>
+            <strong>つまり「毎回同じ指示を打つ手間」がなくなる！</strong><br />
+            チームで共有すれば、全員が同じ品質で作業できます。
+          </p>
+          <p>
+            <strong>ポイント：</strong><br />
+            &#x2022; <code style="color:#7cacf0; font-family:'JetBrains Mono',monospace; font-size:0.82rem;">.claude/skills/</code> フォルダにMarkdownファイルを置くだけ<br />
+            &#x2022; 日本語で書いてOK<br />
+            &#x2022; 関連するスクリプトやテンプレートも同梱できる
+          </p>
+        </div>
+      </div>
+      <div class="skill-examples">
+        <div class="skill-ex-card fade-up" style="transition-delay:0.1s;">
+          <span class="emoji">&#x1F4DD;</span>
+          <h4>ブログ記事の下書き</h4>
+          <span class="cmd">/blog "テーマ名"</span>
+          <p>決まったフォーマットで記事の下書きを自動生成。毎回構成を考える手間がゼロに。</p>
+        </div>
+        <div class="skill-ex-card fade-up" style="transition-delay:0.15s;">
+          <span class="emoji">&#x1F50D;</span>
+          <h4>コードレビュー</h4>
+          <span class="cmd">/review</span>
+          <p>変更されたコードをチェックして、改善点やバグの可能性を日本語で指摘してくれる。</p>
+        </div>
+        <div class="skill-ex-card fade-up" style="transition-delay:0.2s;">
+          <span class="emoji">&#x1F4E6;</span>
+          <h4>コミット＆PR作成</h4>
+          <span class="cmd">/commit</span>
+          <p>変更内容を自動でまとめて、適切なコミットメッセージとPR（プルリクエスト）を作成。</p>
+        </div>
+        <div class="skill-ex-card fade-up" style="transition-delay:0.25s;">
+          <span class="emoji">&#x1F351;</span>
+          <h4>自分だけのオリジナル</h4>
+          <span class="cmd">/my-skill</span>
+          <p>あなたの業務に合わせた独自スキルを作れる！よく使う作業をワンコマンドに。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TERMINAL DEMO ========== -->
+  <section class="terminal-demo" id="demo">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">&#x1F3AC; LIVE DEMO</span>
+        <h2 class="section-title">Skill を使った <span class="gradient-text">操作イメージ</span></h2>
+        <p class="sub-text">
+          スキルを使うと、こんなに簡単。日本語で話しかけるだけでAIが全部やってくれます。
+        </p>
+      </div>
+      <div class="fade-up" style="transition-delay:0.2s;">
         <div class="terminal-window">
           <div class="terminal-header">
             <div class="terminal-dot red"></div>
@@ -817,88 +948,197 @@
     </div>
   </section>
 
-  <!-- ========== USE CASES ========== -->
-  <section class="use-cases" id="use-cases">
+  <!-- ========== FEATURES ========== -->
+  <section class="features" id="features">
     <div class="container">
       <div class="fade-up">
-        <span class="section-badge">USE CASES</span>
-        <h2 class="section-title">こんな場面で <span class="gradient-text">活躍します</span></h2>
+        <span class="section-badge">&#x1F527; FEATURES</span>
+        <h2 class="section-title">Claude Code で <span class="gradient-text">できること</span></h2>
+        <p class="sub-text">「こんなことまでできるの！？」と驚くかも。</p>
       </div>
-      <div class="use-cases-grid">
-        <div class="use-case-card fade-up" style="transition-delay:0.1s;">
-          <div class="use-case-icon">&#x1F468;&#x200D;&#x1F4BB;</div>
-          <div>
-            <h3>個人開発の加速</h3>
-            <p>一人で複数の技術スタックを扱う個人開発者に。フロント・バック・インフラまで相談しながら開発。</p>
-          </div>
+      <div class="features-grid">
+        <div class="feature-card fade-up" style="transition-delay:0.1s;">
+          <span class="feature-emoji">&#x1F3D7;&#xFE0F;</span>
+          <h3>Webサイトを作る</h3>
+          <p>「かわいいお店のWebサイトを作って」と言うだけ。HTML・CSS・JavaScriptを自動生成します。</p>
         </div>
-        <div class="use-case-card fade-up" style="transition-delay:0.15s;">
-          <div class="use-case-icon">&#x1F465;</div>
-          <div>
-            <h3>チーム開発の効率化</h3>
-            <p>コードレビューの事前チェック、コミットメッセージの統一、ドキュメント自動生成でチーム力UP。</p>
-          </div>
+        <div class="feature-card fade-up" style="transition-delay:0.15s;">
+          <span class="feature-emoji">&#x1F41B;</span>
+          <h3>バグを直す</h3>
+          <p>「エラーが出てる」とエラーメッセージを見せるだけで、原因を見つけて修正してくれます。</p>
         </div>
-        <div class="use-case-card fade-up" style="transition-delay:0.2s;">
-          <div class="use-case-icon">&#x1F393;</div>
-          <div>
-            <h3>学習・キャッチアップ</h3>
-            <p>新しい言語やフレームワークの学習に。コードの意味を聞きながら実践的に学べます。</p>
-          </div>
+        <div class="feature-card fade-up" style="transition-delay:0.2s;">
+          <span class="feature-emoji">&#x1F4C4;</span>
+          <h3>コードを解説</h3>
+          <p>「このファイルは何してるの？」と聞けば、初心者にもわかる言葉で丁寧に教えてくれます。</p>
         </div>
-        <div class="use-case-card fade-up" style="transition-delay:0.25s;">
-          <div class="use-case-icon">&#x1F3E2;</div>
-          <div>
-            <h3>レガシーコードの改善</h3>
-            <p>巨大なレガシーコードベースの理解・リファクタリング。ドキュメントがなくても対応可能。</p>
-          </div>
+        <div class="feature-card fade-up" style="transition-delay:0.25s;">
+          <span class="feature-emoji">&#x1F9EA;</span>
+          <h3>テスト自動作成</h3>
+          <p>「テストを書いて」だけでOK。プログラムが正しく動くかチェックするコードを自動作成。</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.3s;">
+          <span class="feature-emoji">&#x1F4E6;</span>
+          <h3>複数ファイルを一括編集</h3>
+          <p>10個のファイルをまとめて修正も。人間がやると大変な作業をサクッとこなします。</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.35s;">
+          <span class="feature-emoji">&#x1F680;</span>
+          <h3>Webに公開</h3>
+          <p>Git操作やデプロイ（公開作業）もサポート。作ったものをすぐインターネットに公開できます。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== COMPARISON ========== -->
-  <section class="comparison" id="comparison">
+  <!-- ========== BEFORE AFTER ========== -->
+  <section class="before-after" id="before-after">
     <div class="container">
       <div class="fade-up">
-        <span class="section-badge">COMPARISON</span>
-        <h2 class="section-title">他ツールとの <span class="gradient-text">比較</span></h2>
+        <span class="section-badge">&#x1F504; BEFORE &amp; AFTER</span>
+        <h2 class="section-title">Claude Code で <span class="gradient-text">こう変わる！</span></h2>
       </div>
-      <div class="comparison-table fade-up" style="transition-delay:0.2s;">
-        <div class="comparison-row comparison-header">
-          <div class="comparison-cell comparison-label"></div>
-          <div class="comparison-cell">Claude Code</div>
-          <div class="comparison-cell">従来のAIアシスト</div>
+      <div class="ba-grid">
+        <div class="ba-card before fade-left">
+          <span class="ba-label">BEFORE &#x1F62D;</span>
+          <h3>AI なしの世界</h3>
+          <ul class="ba-list">
+            <li><span>&#x23F3;</span>エラーをググって30分…</li>
+            <li><span>&#x1F4DA;</span>プログラミング言語を1から勉強</li>
+            <li><span>&#x1F62B;</span>1ページ作るのに数日かかる</li>
+            <li><span>&#x1F4CB;</span>コピペ・手作業の繰り返し</li>
+            <li><span>&#x1F6AB;</span>途中で挫折してしまう…</li>
+          </ul>
         </div>
-        <div class="comparison-row">
-          <div class="comparison-cell comparison-label">プロジェクト全体の理解</div>
-          <div class="comparison-cell good">&#x25CF; 自動で全体を把握</div>
-          <div class="comparison-cell bad">&#x25CB; ファイル単位</div>
+        <div class="ba-card after fade-right">
+          <span class="ba-label">AFTER &#x1F389;</span>
+          <h3>Claude Code がある世界</h3>
+          <ul class="ba-list">
+            <li><span>&#x26A1;</span>エラーもAIが即座に解決！</li>
+            <li><span>&#x1F4AC;</span>日本語で話すだけでOK</li>
+            <li><span>&#x1F680;</span>数分でWebサイトが完成</li>
+            <li><span>&#x1F916;</span>面倒な作業はAIにおまかせ</li>
+            <li><span>&#x1F31F;</span>作りたいものに集中できる！</li>
+          </ul>
         </div>
-        <div class="comparison-row">
-          <div class="comparison-cell comparison-label">ファイル操作</div>
-          <div class="comparison-cell good">&#x25CF; 直接読み書き</div>
-          <div class="comparison-cell bad">&#x25CB; コピペが必要</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STEPS ========== -->
+  <section class="steps-section" id="steps">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">&#x1F3AF; GETTING STARTED</span>
+        <h2 class="section-title">始め方は <span class="gradient-text">かんたん3ステップ</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step fade-up" style="transition-delay:0.1s;">
+          <div class="step-number">1</div>
+          <h3>Node.js を入れる</h3>
+          <p>土台となるソフトをインストール。公式サイトからダウンロード&ポチポチだけ。</p>
+          <code>nodejs.org</code>
         </div>
-        <div class="comparison-row">
-          <div class="comparison-cell comparison-label">コマンド実行</div>
-          <div class="comparison-cell good">&#x25CF; テスト・ビルド実行可</div>
-          <div class="comparison-cell bad">&#x25CB; 手動実行</div>
+        <div class="step fade-up" style="transition-delay:0.2s;">
+          <div class="step-number">2</div>
+          <h3>Claude Code を入れる</h3>
+          <p>ターミナルでこの1行を入力するだけ！</p>
+          <code>npm i -g @anthropic-ai/claude-code</code>
         </div>
-        <div class="comparison-row">
-          <div class="comparison-cell comparison-label">Git操作</div>
-          <div class="comparison-cell good">&#x25CF; コミット・PR対応</div>
-          <div class="comparison-cell mid">&#x25D1; 一部対応</div>
+        <div class="step fade-up" style="transition-delay:0.3s;">
+          <div class="step-number">3</div>
+          <h3>claude と打って起動</h3>
+          <p>あとは日本語で「こんなの作って！」と伝えるだけ。AIが自動で作業開始！</p>
+          <code>claude</code>
         </div>
-        <div class="comparison-row">
-          <div class="comparison-cell comparison-label">エディタ依存</div>
-          <div class="comparison-cell good">&#x25CF; エディタ不問</div>
-          <div class="comparison-cell bad">&#x25CB; 特定エディタ必須</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHO FOR ========== -->
+  <section class="who-for" id="who-for">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">&#x1F465; WHO IS IT FOR?</span>
+        <h2 class="section-title">こんな人に <span class="gradient-text">おすすめ！</span></h2>
+      </div>
+      <div class="who-grid">
+        <div class="who-card fade-up" style="transition-delay:0.1s;">
+          <span class="emoji">&#x1F331;</span>
+          <h3>プログラミング初心者</h3>
+          <p>コードが読めなくてもOK。日本語で指示しながら、実践で学べます。</p>
         </div>
-        <div class="comparison-row">
-          <div class="comparison-cell comparison-label">自律的なタスク実行</div>
-          <div class="comparison-cell good">&#x25CF; マルチステップ対応</div>
-          <div class="comparison-cell bad">&#x25CB; 1ステップずつ</div>
+        <div class="who-card fade-up" style="transition-delay:0.15s;">
+          <span class="emoji">&#x1F4BC;</span>
+          <h3>非エンジニアの社会人</h3>
+          <p>「ちょっとした業務ツールが欲しい」そんなニーズにぴったり。</p>
+        </div>
+        <div class="who-card fade-up" style="transition-delay:0.2s;">
+          <span class="emoji">&#x1F351;</span>
+          <h3>岡山で起業を目指す人</h3>
+          <p>ももスタでアイデアを温めている方に。自分でMVPを作れるようになります。</p>
+        </div>
+        <div class="who-card fade-up" style="transition-delay:0.25s;">
+          <span class="emoji">&#x1F468;&#x200D;&#x1F4BB;</span>
+          <h3>現役エンジニア</h3>
+          <p>Skill機能で日常のルーティンを自動化。開発スピードが劇的にアップします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">&#x2753; FAQ</span>
+        <h2 class="section-title">よくある <span class="gradient-text">質問</span></h2>
+      </div>
+      <div class="faq-list fade-up" style="transition-delay:0.2s;">
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>プログラミング知識ゼロでも使えますか？</span>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="faq-a">
+            <p>はい！日本語で「こんなものを作りたい」と伝えるだけでOKです。ただし、ターミナル（黒い画面）の基本操作は少しだけ覚える必要があります。今日のハンズオンで一緒にやってみましょう！</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>ChatGPT とは何が違うの？</span>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="faq-a">
+            <p>ChatGPTは「コードを教えてくれる先生」、Claude Codeは「実際にコードを書いて・保存して・実行してくれるアシスタント」です。ファイルの作成・編集・コマンド実行まで自動でやってくれるのが大きな違い！</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>Skill は自分で作れるの？</span>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="faq-a">
+            <p>はい！ <code>.claude/skills/</code> フォルダにMarkdownファイルを置くだけ。日本語で「こういう時はこうして」と書けば、それがそのままスキルになります。プログラミング不要です。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>お金はかかりますか？</span>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="faq-a">
+            <p>Claude Code自体は無料。利用にはAnthropicのAPIキー（従量課金）またはClaude Proプラン（月額$20）が必要です。まずは少額から試してみるのがおすすめ！</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>Windows / Mac どちらでも使えますか？</span>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="faq-a">
+            <p>はい、Windows・Mac・Linuxすべてに対応しています。Node.jsが動く環境であればOKです。</p>
+          </div>
         </div>
       </div>
     </div>
@@ -909,105 +1149,100 @@
     <div class="cta-glow"></div>
     <div class="cta-content">
       <div class="fade-up">
-        <span class="section-badge">GET STARTED</span>
-        <h2>今日から始める<br /><span class="gradient-text">AIペアプログラミング</span></h2>
-        <p>インストールはたった1コマンド。<br />あなたのターミナルがAI開発環境に変わります。</p>
+        <span class="section-badge">&#x1F351; LET'S TRY!</span>
+        <h2>さあ、一緒に<br />触ってみよう！</h2>
+        <p>
+          インストールはたった1コマンド。<br />
+          ももスタのWi-Fiと電源を使って、今日ここで始めましょう！
+        </p>
       </div>
       <div class="fade-up" style="transition-delay:0.2s;">
         <div class="cta-install" onclick="copyInstall()" id="installCmd">
           <span>npm i -g @anthropic-ai/claude-code</span>
-          <span class="copy-icon">&#x1F4CB;</span>
+          <span class="copy-icon" title="コピー">&#x1F4CB;</span>
         </div>
         <div class="cta-copied" id="copiedMsg">&#x2705; コピーしました！</div>
       </div>
       <div class="fade-up" style="transition-delay:0.3s;">
         <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" class="btn btn-primary" style="margin-top:1rem;">
-          公式ドキュメントを見る &rarr;
+          公式ドキュメント（英語）&rarr;
         </a>
       </div>
-      <div class="stats fade-up" style="transition-delay:0.4s;">
-        <div class="stat">
-          <div class="stat-number" data-target="200">0</div>
-          <div class="stat-label">K+ 以上の開発者が利用</div>
-        </div>
-        <div class="stat">
-          <div class="stat-number" data-target="10">0</div>
-          <div class="stat-label">x 開発速度の向上</div>
-        </div>
-        <div class="stat">
-          <div class="stat-number" data-target="50">0</div>
-          <div class="stat-label">+ 対応プログラミング言語</div>
-        </div>
+      <div class="cta-note fade-up" style="transition-delay:0.4s;">
+        &#x1F351; 今日のハンズオンではスタッフがサポートします！<br />
+        うまくいかなくても全然OK。気軽に声をかけてくださいね。<br />
+        <br />
+        次回のせとうちAI勉強会もお楽しみに！
       </div>
     </div>
   </section>
 
   <!-- ========== FOOTER ========== -->
   <footer>
-    <p>&copy; 2026 Claude Code Presentation. Powered by Anthropic.</p>
+    <div class="footer-logo">&#x1F351; 第2回 せとうちAI勉強会 ＠ももスタ</div>
+    <p>&copy; 2026 せとうちAI勉強会 &#x00D7; ももたろうスタートアップカフェ（岡山）</p>
   </footer>
 
   <!-- ========== SCRIPTS ========== -->
   <script>
-    // ===== Particles =====
-    (function createParticles() {
+    // ===== Peach Blossom Particles =====
+    (function createPetals() {
       const container = document.getElementById('particles');
-      for (let i = 0; i < 30; i++) {
+      const petals = ['&#x1F338;', '&#x1F33A;', '&#x1F351;', '&#x2728;'];
+      for (let i = 0; i < 20; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
-        const size = Math.random() * 4 + 2;
-        p.style.width = size + 'px';
-        p.style.height = size + 'px';
+        p.innerHTML = petals[Math.floor(Math.random() * petals.length)];
         p.style.left = Math.random() * 100 + '%';
-        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
-        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.fontSize = (Math.random() * 0.8 + 0.6) + 'rem';
+        p.style.animationDuration = (Math.random() * 15 + 12) + 's';
+        p.style.animationDelay = (Math.random() * 12) + 's';
         container.appendChild(p);
       }
     })();
 
     // ===== Navbar Scroll =====
-    const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
     });
 
-    // ===== Scroll Animations (IntersectionObserver) =====
-    const animElements = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
+    // ===== Scroll Animations =====
+    const animEls = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-    animElements.forEach(el => observer.observe(el));
+    animEls.forEach(el => obs.observe(el));
 
     // ===== Feature Card Mouse Track =====
     document.querySelectorAll('.feature-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
-        card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
       });
     });
 
-    // ===== Demo Terminal Typing =====
+    // ===== Demo Terminal Typing (Skill Demo) =====
     const demoLines = [
-      { type: 'prompt', text: '$ claude' },
-      { type: 'response', text: '&#x1F44B; Claude Code へようこそ！何をお手伝いしましょうか？' },
-      { type: 'prompt', text: '> ユーザー登録APIにメールのバリデーションを追加して' },
-      { type: 'response', text: '&#x1F50D; プロジェクト構造を確認中...' },
-      { type: 'response', text: '&#x1F4C2; src/api/users.ts を読み込みました' },
-      { type: 'response', text: '&#x1F4C2; src/validators/email.ts を新規作成' },
-      { type: 'response', text: '&#x270F;&#xFE0F; src/api/users.ts を編集（+12行, -2行）' },
-      { type: 'response', text: '&#x1F9EA; テストを3件追加して実行中...' },
-      { type: 'response', text: '&#x2705; 全テストパス！変更内容:' },
-      { type: 'response', text: '   &#x2022; RFC 5322準拠のメールバリデーション' },
-      { type: 'response', text: '   &#x2022; カスタムエラーメッセージ' },
-      { type: 'response', text: '   &#x2022; ユニットテスト3件（正常/異常/境界値）' },
-      { type: 'prompt', text: '> /commit' },
-      { type: 'response', text: '&#x1F4DD; コミット: "feat: ユーザー登録APIにメールバリデーションを追加"' },
-      { type: 'response', text: '&#x2705; Done! 他に何かありますか？' },
+      { type: 'prompt', prefix: '$', text: 'claude' },
+      { type: 'response', text: '&#x1F44B; こんにちは！Claude Code です。何をお手伝いしましょうか？' },
+      { type: 'blank' },
+      { type: 'prompt', prefix: '>', text: '/blog "岡山の桃の魅力を伝える記事"' },
+      { type: 'blank' },
+      { type: 'response', text: '&#x1F4DD; Skill「blog」を起動しました' },
+      { type: 'response', text: '&#x1F50D; テンプレートを読み込み中...' },
+      { type: 'response', text: '&#x270F;&#xFE0F; 記事を生成中...' },
+      { type: 'blank' },
+      { type: 'response', text: '&#x2705; 記事を作成しました！' },
+      { type: 'response', text: '   &#x1F4C4; blog/okayama-peach.md（1,200文字）' },
+      { type: 'response', text: '   &#x2022; タイトル・導入・本文・まとめの構成' },
+      { type: 'response', text: '   &#x2022; SEOキーワードも配置済み' },
+      { type: 'blank' },
+      { type: 'prompt', prefix: '>', text: '/commit' },
+      { type: 'blank' },
+      { type: 'response', text: '&#x1F4E6; Skill「commit」を起動' },
+      { type: 'response', text: '&#x1F4DD; "feat: 岡山の桃PR記事を追加"' },
+      { type: 'response', text: '&#x2705; コミット完了！他に何かありますか？ &#x1F351;' },
     ];
     let demoStarted = false;
     const demoTerminal = document.getElementById('demoTerminal');
@@ -1019,13 +1254,20 @@
       let i = 0;
       function addLine() {
         if (i >= demoLines.length) {
-          // Add cursor at end
           const cursor = document.createElement('span');
           cursor.className = 'typing-cursor';
           demoTerminal.lastChild.appendChild(cursor);
           return;
         }
         const line = demoLines[i];
+        if (line.type === 'blank') {
+          const spacer = document.createElement('div');
+          spacer.style.height = '0.4rem';
+          demoTerminal.appendChild(spacer);
+          i++;
+          setTimeout(addLine, 150);
+          return;
+        }
         const div = document.createElement('div');
         div.style.opacity = '0';
         div.style.transform = 'translateX(-10px)';
@@ -1033,7 +1275,7 @@
 
         if (line.type === 'prompt') {
           div.className = 'terminal-line';
-          div.innerHTML = `<span class="terminal-prompt">${line.text.startsWith('$') ? '$' : '>'}</span><span class="terminal-text"><span class="cmd">${line.text.replace(/^\$\s*|>\s*/, '')}</span></span>`;
+          div.innerHTML = `<span class="terminal-prompt">${line.prefix}</span><span class="terminal-text"><span class="cmd">${line.text}</span></span>`;
         } else {
           div.className = 'terminal-response';
           div.innerHTML = line.text;
@@ -1044,40 +1286,24 @@
           div.style.transform = 'translateX(0)';
         });
         i++;
-        setTimeout(addLine, line.type === 'prompt' ? 800 : 400);
+        setTimeout(addLine, line.type === 'prompt' ? 1000 : 450);
       }
       addLine();
     }
 
-    // Start demo when visible
-    const demoObserver = new IntersectionObserver((entries) => {
+    new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) startDemo();
-    }, { threshold: 0.3 });
-    demoObserver.observe(document.getElementById('demo'));
+    }, { threshold: 0.3 }).observe(document.getElementById('demo'));
 
-    // ===== Counter Animation =====
-    const statNumbers = document.querySelectorAll('.stat-number');
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.target);
-          let current = 0;
-          const increment = target / 60;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              el.textContent = target;
-              clearInterval(timer);
-            } else {
-              el.textContent = Math.floor(current);
-            }
-          }, 25);
-          counterObserver.unobserve(el);
-        }
+    // ===== FAQ Accordion =====
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(fi => fi.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
       });
-    }, { threshold: 0.5 });
-    statNumbers.forEach(el => counterObserver.observe(el));
+    });
 
     // ===== Copy Install Command =====
     function copyInstall() {
@@ -1086,15 +1312,6 @@
       msg.classList.add('show');
       setTimeout(() => msg.classList.remove('show'), 2000);
     }
-
-    // ===== Smooth section reveal on scroll (performance) =====
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => { ticking = false; });
-        ticking = true;
-      }
-    });
   </script>
 </body>
 </html>
