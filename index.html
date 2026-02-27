@@ -513,6 +513,120 @@
     .ba-list li { font-size: 0.88rem; opacity: 0.7; display: flex; align-items: center; gap: 0.5rem; line-height: 1.6; }
     .ba-list li span { flex-shrink: 0; }
 
+    /* ===== COMPARISON TABLE ===== */
+    .comparison {
+      padding: 8rem 0;
+    }
+    .comparison .container { text-align: center; }
+    .comparison-intro {
+      max-width: 700px; margin: 0 auto 3rem;
+      font-size: 0.95rem; opacity: 0.6; line-height: 2;
+    }
+    .comparison-table-wrap {
+      max-width: 900px; margin: 0 auto;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .comp-row {
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-cell {
+      padding: 1rem 1.2rem; font-size: 0.82rem;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .comp-header { background: rgba(232,147,122,0.08); }
+    .comp-header .comp-cell {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-weight: 700; color: #e8937a; font-size: 0.88rem;
+    }
+    .comp-label {
+      justify-content: flex-start !important; text-align: left !important;
+      font-weight: 600; color: #fff;
+    }
+    .comp-cell.good { color: #8cd88c; }
+    .comp-cell.mid { color: #ffbd2e; }
+    .comp-cell.neutral { color: #a0a0b8; }
+    .comp-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem; text-align: left;
+    }
+    .comp-summary-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; padding: 2rem;
+      transition: all 0.4s;
+    }
+    .comp-summary-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(232,147,122,0.15);
+    }
+    .comp-summary-card .emoji { font-size: 1.8rem; display: block; margin-bottom: 0.8rem; }
+    .comp-summary-card h4 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;
+    }
+    .comp-summary-card .tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      padding: 0.15rem 0.5rem; border-radius: 6px; margin-bottom: 0.5rem;
+    }
+    .comp-summary-card p { font-size: 0.82rem; opacity: 0.55; line-height: 1.8; }
+
+    /* ===== SKILLS EXPLAINER ===== */
+    .skills-explainer {
+      padding: 8rem 0;
+      background: linear-gradient(180deg, rgba(13,13,24,1), rgba(20,16,30,1));
+    }
+    .skills-explainer .container { text-align: center; }
+    .skills-flow {
+      max-width: 700px; margin: 3rem auto 0;
+      display: flex; flex-direction: column; gap: 1.5rem; align-items: center;
+    }
+    .skills-flow-step {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; padding: 1.8rem 2rem;
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      text-align: left; transition: all 0.4s;
+    }
+    .skills-flow-step:hover {
+      border-color: rgba(232,147,122,0.2);
+      transform: translateX(5px);
+    }
+    .skills-flow-num {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(232,147,122,0.2), rgba(232,147,122,0.05));
+      border: 2px solid rgba(232,147,122,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem; font-weight: 800; color: #e8937a;
+    }
+    .skills-flow-step h4 {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem;
+    }
+    .skills-flow-step p { font-size: 0.85rem; opacity: 0.6; line-height: 1.8; }
+    .skills-flow-step code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: #e8937a;
+      background: rgba(232,147,122,0.08);
+      padding: 0.15rem 0.5rem; border-radius: 4px;
+    }
+    .skills-flow-arrow {
+      font-size: 1.3rem; color: #e8937a; opacity: 0.4;
+    }
+    .skills-point {
+      max-width: 700px; margin: 3rem auto 0;
+      background: rgba(232,147,122,0.04);
+      border: 1px solid rgba(232,147,122,0.1);
+      border-radius: 16px; padding: 1.5rem 2rem;
+      font-size: 0.92rem; line-height: 2;
+    }
+    .skills-point strong { color: #f5b8a8; }
+
     /* ===== STEPS ===== */
     .steps-section { padding: 8rem 0; }
     .steps-section .container { text-align: center; }
@@ -668,6 +782,11 @@
       .steps { flex-direction: column; align-items: center; }
       .who-grid { grid-template-columns: 1fr; }
       .skill-examples { grid-template-columns: 1fr; }
+      .comp-row { grid-template-columns: 1fr; }
+      .comp-header { display: none; }
+      .comp-cell { justify-content: center !important; text-align: center !important; padding: 0.6rem 1rem; }
+      .comp-label { font-size: 0.9rem !important; background: rgba(255,255,255,0.02); }
+      .comp-summary { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero-venue-info { gap: 0.8rem; }
     }
@@ -687,7 +806,8 @@
     <ul class="nav-links">
       <li><a href="#venue">会場</a></li>
       <li><a href="#intro">Claude Codeとは</a></li>
-      <li><a href="#skill">Skill機能</a></li>
+      <li><a href="#comparison">比較</a></li>
+      <li><a href="#skills-explainer">Skillとは</a></li>
       <li><a href="#demo">デモ</a></li>
       <li><a href="#features">できること</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -1021,6 +1141,167 @@
             <li><span>&#x1F31F;</span>作りたいものに集中できる！</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMPARISON ========== -->
+  <section class="comparison" id="comparison">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">&#x1F50D; COMPARISON</span>
+        <h2 class="section-title">Antigravity とは <span class="gradient-text">何が違うの？</span></h2>
+        <p class="sub-text">
+          最近話題の Google Antigravity。「どっちを使えばいいの？」という疑問に、<br />初心者目線でわかりやすく比較します！
+        </p>
+      </div>
+
+      <div class="comparison-table-wrap fade-up" style="transition-delay:0.2s;">
+        <div class="comp-row comp-header">
+          <div class="comp-cell comp-label"></div>
+          <div class="comp-cell">&#x1F351; Claude Code</div>
+          <div class="comp-cell">&#x1F680; Antigravity</div>
+          <div class="comp-cell">&#x1F4AC; ChatGPT</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">開発元</div>
+          <div class="comp-cell neutral">Anthropic</div>
+          <div class="comp-cell neutral">Google</div>
+          <div class="comp-cell neutral">OpenAI</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">見た目・操作画面</div>
+          <div class="comp-cell neutral">ターミナル（黒い画面）</div>
+          <div class="comp-cell good">専用エディタ（IDE）</div>
+          <div class="comp-cell neutral">Webブラウザ</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">初心者のとっつきやすさ</div>
+          <div class="comp-cell mid">&#x25B2; 少し慣れが必要</div>
+          <div class="comp-cell good">&#x25CF; 画面がわかりやすい</div>
+          <div class="comp-cell good">&#x25CF; すぐ使える</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">ファイルの自動編集</div>
+          <div class="comp-cell good">&#x25CF; できる</div>
+          <div class="comp-cell good">&#x25CF; できる</div>
+          <div class="comp-cell mid">&#x25B2; コピペが必要</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">コマンド実行（テスト等）</div>
+          <div class="comp-cell good">&#x25CF; できる</div>
+          <div class="comp-cell good">&#x25CF; できる</div>
+          <div class="comp-cell mid">&#x25B2; 手動</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">カスタムSkill（自動化）</div>
+          <div class="comp-cell good">&#x25CF; Skill機能</div>
+          <div class="comp-cell good">&#x25CF; Workflows</div>
+          <div class="comp-cell mid">&#x25B2; GPTs</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">複数タスク並列</div>
+          <div class="comp-cell mid">&#x25B2; サブエージェント</div>
+          <div class="comp-cell good">&#x25CF; Agent Manager</div>
+          <div class="comp-cell mid">&#x25B2; 非対応</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">画面のプレビュー確認</div>
+          <div class="comp-cell mid">&#x25B2; ブラウザで確認</div>
+          <div class="comp-cell good">&#x25CF; 内蔵プレビュー</div>
+          <div class="comp-cell mid">&#x25B2; なし</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">既存エディタとの共存</div>
+          <div class="comp-cell good">&#x25CF; どのエディタでもOK</div>
+          <div class="comp-cell mid">&#x25B2; 専用IDEに集約</div>
+          <div class="comp-cell good">&#x25CF; 関係なし</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell comp-label">料金</div>
+          <div class="comp-cell neutral">API従量制 or 月$20</div>
+          <div class="comp-cell good">無料枠あり</div>
+          <div class="comp-cell neutral">無料 / 月$20</div>
+        </div>
+      </div>
+
+      <div class="comp-summary fade-up" style="transition-delay:0.3s;">
+        <div class="comp-summary-card">
+          <span class="emoji">&#x1F351;</span>
+          <span class="tag" style="background:rgba(232,147,122,0.15); color:#e8937a;">Claude Code</span>
+          <h4>軽量 &amp; 柔軟派</h4>
+          <p>ターミナル1つでどこでも動く。今使っているエディタをそのまま使いたい人、Skill で自分好みにカスタマイズしたい人向け。</p>
+        </div>
+        <div class="comp-summary-card">
+          <span class="emoji">&#x1F680;</span>
+          <span class="tag" style="background:rgba(100,180,255,0.15); color:#7cacf0;">Antigravity</span>
+          <h4>オールインワン派</h4>
+          <p>専用エディタ + AIが一体化。画面でプレビューしながら開発したい人、ビジュアル重視の人向け。Google の AI モデルを使用。</p>
+        </div>
+        <div class="comp-summary-card">
+          <span class="emoji">&#x1F4AC;</span>
+          <span class="tag" style="background:rgba(100,200,150,0.15); color:#80d0a0;">ChatGPT</span>
+          <h4>相談 &amp; 学習派</h4>
+          <p>コードの書き方を教えてもらったり、質問するのに最適。ただしファイル操作は手動。まず相談したい人向け。</p>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.4s; max-width:700px; margin:3rem auto 0; text-align:center;">
+        <p style="font-size:0.95rem; opacity:0.7; line-height:2;">
+          &#x1F351; <strong style="color:#f5b8a8">結論：どれが正解というわけではありません！</strong><br />
+          それぞれに得意分野があります。今日は <strong style="color:#f5b8a8">Claude Code の Skill 機能</strong>にフォーカスして、<br />
+          「自分だけのAI自動化」を体験してみましょう！
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS EXPLAINER ========== -->
+  <section class="skills-explainer" id="skills-explainer">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">&#x1F4D6; SKILLS GUIDE</span>
+        <h2 class="section-title">そもそも Skill（スキル）って <span class="gradient-text">なに？</span></h2>
+        <p class="sub-text">
+          一言でいうと、<strong style="color:#f5b8a8">「AIへの指示書をファイルに保存して、いつでも呼び出せる機能」</strong>です。<br />
+          毎回同じことをお願いする手間がなくなります！
+        </p>
+      </div>
+
+      <div class="skills-flow">
+        <div class="skills-flow-step fade-up" style="transition-delay:0.1s;">
+          <div class="skills-flow-num">1</div>
+          <div>
+            <h4>フォルダに Markdown ファイルを置く</h4>
+            <p>プロジェクトの <code>.claude/skills/</code> フォルダに、<code>SKILL.md</code> というファイルを作ります。中身は日本語で OK！</p>
+          </div>
+        </div>
+        <div class="skills-flow-arrow fade-up" style="transition-delay:0.15s;">&#x25BC;</div>
+        <div class="skills-flow-step fade-up" style="transition-delay:0.2s;">
+          <div class="skills-flow-num">2</div>
+          <div>
+            <h4>やってほしいことを日本語で書く</h4>
+            <p>例：「変更されたファイルをチェックして、初心者にもわかるように改善点を教えてください」<br />これだけで「コードレビュースキル」の完成！</p>
+          </div>
+        </div>
+        <div class="skills-flow-arrow fade-up" style="transition-delay:0.25s;">&#x25BC;</div>
+        <div class="skills-flow-step fade-up" style="transition-delay:0.3s;">
+          <div class="skills-flow-num">3</div>
+          <div>
+            <h4>スラッシュコマンドで呼び出す</h4>
+            <p>ターミナルで <code>/review</code> と入力するだけ！AIが書いた指示通りに自動で作業してくれます。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-point fade-up" style="transition-delay:0.4s;">
+        &#x1F4A1; <strong>つまり Skill = 「AIへのお願いテンプレート」</strong><br />
+        例えるなら、<strong>コンビニの「いつもの」ボタン</strong>みたいなもの。<br />
+        「毎朝ブログ記事の下書きを作って」「コードを日本語でレビューして」など、<br />
+        よく使う作業を<strong>ワンコマンドで呼び出せる</strong>ようにする仕組みです。<br /><br />
+        &#x2728; <strong>プログラミング不要</strong> &#x2014; Markdown（メモ帳感覚）で書くだけ！<br />
+        &#x2728; <strong>チームで共有</strong> &#x2014; Git で管理すれば、全員が同じスキルを使える<br />
+        &#x2728; <strong>スクリプトも同梱</strong> &#x2014; テンプレートや補助ファイルもセットにできる
       </div>
     </div>
   </section>
